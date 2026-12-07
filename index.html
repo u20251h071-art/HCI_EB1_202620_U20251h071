@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo — Plataforma Inteligente (3 Segmentos)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===================================================================
+       ENCABEZADO PRINCIPAL (30% Azul Marino)
+       =================================================================== -->
+  <header class="navbar">
+    <div class="navbar-top">
+      <div class="brand">
+        <span class="menu-icon" aria-hidden="true">☰</span>
+        <h1>Conecta Empleo <span id="subtitulo-perfil" class="brand-badge">Perfil General</span></h1>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="text" id="global-search" placeholder="Buscar ofertas, cargos o habilidades..." />
+      </div>
+    </div>
+
+    <!-- Navegación entre las 3 interfaces -->
+    <nav class="nav-tabs" aria-label="Navegación de segmentos">
+      <button type="button" class="nav-btn active" data-target="view-explorar">
+        1. Explorar
+      </button>
+      <button type="button" class="nav-btn" data-target="view-comparador">
+        2. Comparador (Senior Profesional)
+      </button>
+      <button type="button" class="nav-btn" data-target="view-cambio-sector">
+        3. Cambio de sector (Ruta IA)
+      </button>
+      <button type="button" class="nav-btn nav-postulaciones" id="btn-ir-postulaciones">
+        Mis postulaciones (<span id="count-postulaciones">3</span>)
+      </button>
+    </nav>
+  </header>
+
+  <!-- Barra de acceso rápido para cambiar de pantalla fácilmente -->
+  <div class="segment-switcher-bar">
+    <div class="segment-switcher-inner">
+      <span class="switcher-label">Cambiar interfaz de segmento:</span>
+      <div class="switcher-buttons">
+        <button type="button" class="seg-pill active" data-target="view-explorar">Pantalla 1: Explorar</button>
+        <button type="button" class="seg-pill" data-target="view-comparador">Pantalla 2: Comparador</button>
+        <button type="button" class="seg-pill" data-target="view-cambio-sector">Pantalla 3: Cambio de Sector</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- ===================================================================
+         PANTALLA 1: EXPLORAR (Boceto 1)
+         =================================================================== -->
+    <section id="view-explorar" class="view-section active-view">
+      <div class="explorar-grid">
+        <!-- COLUMNA IZQUIERDA -->
+        <div class="explorar-left">
+          <!-- Cuadro Superior IA: Sugerencias según tu perfil y CV -->
+          <article class="card ia-suggestion-box">
+            <div class="card-header-flex">
+              <h2>Sugerencias según tu perfil y CV</h2>
+              <span class="ia-tag">✨ Sugerencia IA</span>
+            </div>
+
+            <div id="ia-preferences-display" class="ia-preferences">
+              <ul class="pref-list">
+                <li><strong>• Tipo de oportunidad:</strong> <span id="pref-tipo">Prácticas</span></li>
+                <li><strong>• Modalidad / Ubicación:</strong> <span id="pref-ubicacion">Remoto o Lima</span></li>
+              </ul>
+              <button type="button" class="btn-link" id="btn-editar-pref">✎ Editar criterios</button>
+            </div>
+
+            <!-- Formulario inline para editar criterios -->
+            <div id="ia-preferences-edit" class="ia-preferences-edit hidden">
+              <div class="form-row">
+                <label for="edit-tipo"><strong>Tipo:</strong></label>
+                <select id="edit-tipo">
+                  <option value="Prácticas">Prácticas</option>
+                  <option value="Junior / Tiempo Completo">Junior / Tiempo Completo</option>
+                  <option value="Todas">Todas las modalidades</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="edit-ubicacion"><strong>Ubicación:</strong></label>
+                <input type="text" id="edit-ubicacion" value="Remoto o Lima" />
+              </div>
+              <button type="button" class="btn-emerald btn-sm" id="btn-guardar-pref">Guardar cambios</button>
+            </div>
+
+            <div class="ia-actions">
+              <button type="button" class="btn-emerald" id="btn-aceptar-ia">✓ Aceptar</button>
+              <button type="button" class="btn-outline-navy" id="btn-rechazar-ia">✕ Rechazar</button>
+            </div>
+            <p class="ia-feedback" id="ia-feedback-msg"></p>
+          </article>
+
+          <!-- Lista de Oportunidades Destacadas -->
+          <div class="section-title-row">
+            <h3>Oportunidades destacadas para ti</h3>
+            <span class="ia-flow-indicator">↓ Recomendaciones activas</span>
+          </div>
+
+          <div id="lista-oportunidades" class="jobs-list">
+            <!-- Renderizado dinámico en app.js -->
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: Estado de mis postulaciones -->
+        <aside class="explorar-right">
+          <article class="card status-card" id="panel-postulaciones">
+            <h2>Estado de mis postulaciones</h2>
+            <ul class="status-list" id="lista-estados">
+              <li class="status-item">
+                <span class="status-badge badge-received">● Recibida</span>
+                <p class="company-name"><strong>Empresa A</strong> — Analista Comercial Jr.</p>
+              </li>
+              <li class="status-item">
+                <span class="status-badge badge-review">◐ En revisión</span>
+                <p class="company-name"><strong>Empresa B</strong> — Practicante de Datos</p>
+              </li>
+              <li class="status-item">
+                <span class="status-badge badge-done">✓ Finalizada</span>
+                <p class="company-name"><strong>Empresa C</strong> — Asistente Administrativo</p>
+              </li>
+            </ul>
+
+            <hr class="divider" />
+
+            <h3>Recordatorios de cierre</h3>
+            <ul class="reminders-list">
+              <li>
+                <span>Trabajo 1 (Empresa A)</span>
+                <strong class="date-pill">Viernes 17</strong>
+              </li>
+              <li>
+                <span>Trabajo 2 (Empresa B)</span>
+                <strong class="date-pill">Lunes 20</strong>
+              </li>
+            </ul>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PANTALLA 2: COMPARADOR - SENIOR PROFESIONAL (Boceto 3)
+         =================================================================== -->
+    <section id="view-comparador" class="view-section hidden">
+      <!-- Barra superior de filtros desplegables según boceto -->
+      <div class="filter-bar">
+        <select id="filtro-salario" class="filter-select" aria-label="Filtrar por salario">
+          <option value="todos">Salario ▾</option>
+          <option value="alto">S/ 4,000 a más</option>
+          <option value="medio">S/ 2,000 - S/ 3,900</option>
+        </select>
+
+        <select id="filtro-experiencia" class="filter-select" aria-label="Filtrar por experiencia">
+          <option value="todos">Experiencia ▾</option>
+          <option value="senior">Senior (+5 años)</option>
+          <option value="semi">Semi-Senior (3-5 años)</option>
+        </select>
+
+        <select id="filtro-ubicacion" class="filter-select" aria-label="Filtrar por ubicación">
+          <option value="todos">Ubicación ▾</option>
+          <option value="Remoto">Remoto</option>
+          <option value="Surco">Surco</option>
+        </select>
+
+        <select id="filtro-modalidad" class="filter-select" aria-label="Filtrar por modalidad">
+          <option value="todos">Modalidad ▾</option>
+          <option value="Remota">Remota</option>
+          <option value="Híbrida">Híbrida</option>
+        </select>
+      </div>
+
+      <div class="section-header-ia">
+        <h2>IA Comparador Trabajo</h2>
+        <span class="ia-tag">✨ Evaluación comparativa Senior</span>
+      </div>
+
+      <!-- Tabla comparativa de 3 columnas (Criterios | Trabajo 1 | Trabajo 2) -->
+      <div class="comparison-grid">
+        <div class="comp-col comp-labels">
+          <div class="comp-header empty-header">Criterios</div>
+          <div class="comp-row">Remuneración</div>
+          <div class="comp-row">Beneficios</div>
+          <div class="comp-row">Modalidad</div>
+          <div class="comp-row">Ubicación</div>
+          <div class="comp-row">Crecimiento profesional</div>
+        </div>
+
+        <div class="comp-col comp-card" id="comp-col-1">
+          <div class="comp-header">Trabajo 1 <small>(Líder de Proyectos Sr.)</small></div>
+          <div class="comp-row highlight-val" id="t1-salario">S/ 5,000</div>
+          <div class="comp-row" id="t1-beneficios">EPS 100%, Bono anual, Capacitaciones</div>
+          <div class="comp-row" id="t1-modalidad">Remota</div>
+          <div class="comp-row" id="t1-ubicacion">📍 Remoto</div>
+          <div class="comp-row" id="t1-crecimiento">Línea de carrera</div>
+        </div>
+
+        <div class="comp-col comp-card" id="comp-col-2">
+          <div class="comp-header">Trabajo 2 <small>(Especialista Operaciones Sr.)</small></div>
+          <div class="comp-row" id="t2-salario">S/ 2,500</div>
+          <div class="comp-row" id="t2-beneficios">Planilla completa, Vales de alimentos</div>
+          <div class="comp-row" id="t2-modalidad">Híbrida</div>
+          <div class="comp-row" id="t2-ubicacion">📍 Surco</div>
+          <div class="comp-row" id="t2-crecimiento">Línea de carrera</div>
+        </div>
+      </div>
+
+      <!-- Botones centrales: Editar Criterios y Verificar Requisitos -->
+      <div class="comp-controls">
+        <button type="button" class="btn-outline-navy" id="btn-editar-criterios">✎ Editar Criterios</button>
+        <button type="button" class="btn-navy" id="btn-verificar-requisitos">☑ Verificar Requisitos</button>
+      </div>
+
+      <!-- Panel interactivo oculto para ajustar pesos de IA -->
+      <div id="panel-criterios-ia" class="card hidden criteria-panel">
+        <h4>Selecciona tu prioridad para que la IA recomiende la mejor opción:</h4>
+        <div class="criteria-options">
+          <label>
+            <input type="radio" name="prioridad_ia" value="salario" checked />
+            Priorizar Mayor Remuneración (S/ 5,000) y Trabajo Remoto
+          </label>
+          <label>
+            <input type="radio" name="prioridad_ia" value="ubicacion" />
+            Priorizar Oficina Física en Surco y Modalidad Híbrida
+          </label>
+        </div>
+      </div>
+
+      <!-- Tarjetas inferiores: Checklist de requisitos + Recomendación IA -->
+      <div class="verdict-grid">
+        <article class="card verdict-card recommended-border" id="verdict-1">
+          <div>
+            <h3>Trabajo 1</h3>
+            <ul class="checklist" id="checklist-1">
+              <li>☑ Experiencia Senior validada (96%)</li>
+              <li>☑ Certificaciones y herramientas compatibles</li>
+              <li>☑ Remuneración acorde al mercado Senior</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="ia-verdict-box" id="badge-rec-1">
+              <span class="verdict-title">Recomendado ✓</span>
+              <span class="verdict-sub">Opción 1</span>
+            </div>
+            <button type="button" class="btn-emerald full-width" onclick="postularDesdeOtraVista('Trabajo 1 — Líder de Proyectos Sr.')">
+              Postular
+            </button>
+          </div>
+        </article>
+
+        <article class="card verdict-card" id="verdict-2">
+          <div>
+            <h3>Trabajo 2</h3>
+            <ul class="checklist" id="checklist-2">
+              <li>☑ Experiencia compatible (85%)</li>
+              <li>☑ Cercanía a distrito de Surco</li>
+              <li>☒ Salario menor a tu rango esperado</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="ia-verdict-box hidden" id="badge-rec-2">
+              <span class="verdict-title">Recomendado ✓</span>
+              <span class="verdict-sub">Opción 2</span>
+            </div>
+            <button type="button" class="btn-outline-navy full-width" onclick="postularDesdeOtraVista('Trabajo 2 — Especialista Operaciones Sr.')">
+              Postular
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PANTALLA 3: CAMBIO DE SECTOR (Boceto 2)
+         =================================================================== -->
+    <section id="view-cambio-sector" class="view-section hidden">
+      <div class="section-header-ia">
+        <h2>Tu ruta de transición Guiada</h2>
+        <span class="ia-tag">✨ Asistente IA de Reconversión</span>
+      </div>
+
+      <div class="transicion-grid">
+        <!-- COLUMNA IZQUIERDA: Asistente IA - Análisis de perfil -->
+        <div class="transicion-left">
+          <article class="card ia-assistant-card">
+            <h3>Asistente IA</h3>
+            <p class="subtitle-navy">Análisis de perfil</p>
+            <p class="helper-text">Activa o desactiva tus habilidades y selecciona un sector compatible para actualizar tu ruta:</p>
+
+            <div class="sub-box">
+              <h4>Habilidades detectadas</h4>
+              <div class="chips-container" id="habilidades-chips">
+                <button type="button" class="chip active">Excel Avanzado</button>
+                <button type="button" class="chip active">Análisis de Datos</button>
+                <button type="button" class="chip active">Gestión de Equipos</button>
+                <button type="button" class="chip">SQL Básico</button>
+              </div>
+            </div>
+
+            <div class="sub-box">
+              <h4>Sectores Compatibles</h4>
+              <div class="sector-options" id="sectores-list">
+                <button type="button" class="sector-btn active" data-sector="tech">
+                  Tecnología &amp; Business Intelligence (88% compatibilidad)
+                </button>
+                <button type="button" class="sector-btn" data-sector="fintech">
+                  Fintech &amp; Banca Digital (81% compatibilidad)
+                </button>
+                <button type="button" class="sector-btn" data-sector="ecommerce">
+                  E-Commerce &amp; Logística (76% compatibilidad)
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- COLUMNA DERECHA: Ruta de aprendizaje + Ofertas compatibles -->
+        <div class="transicion-right">
+          <article class="card learning-path-card">
+            <h3>Ruta de aprendizaje</h3>
+            <div class="progress-wrapper">
+              <span class="progress-text" id="ruta-porcentaje">45%</span>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="ruta-barra" style="width: 45%;"></div>
+              </div>
+            </div>
+
+            <ul class="courses-list">
+              <li>
+                <label class="course-item">
+                  <input type="checkbox" class="course-check" data-pct="20" checked />
+                  <div>
+                    <strong>Curso 1: Analítica de Negocios Aplicada</strong> <span class="badge-rec">(recomendado)</span>
+                    <small>Duración: 6 semanas</small>
+                  </div>
+                </label>
+              </li>
+              <li>
+                <label class="course-item">
+                  <input type="checkbox" class="course-check" data-pct="25" checked />
+                  <div>
+                    <strong>Curso 2: Fundamentos de SQL y Bases de Datos</strong>
+                    <small>Duración: 2 semanas</small>
+                  </div>
+                </label>
+              </li>
+              <li>
+                <label class="course-item">
+                  <input type="checkbox" class="course-check" data-pct="55" />
+                  <div>
+                    <strong>Curso 3: Visualización Ejecutiva con Power BI</strong>
+                    <small>Duración: 1 semana</small>
+                  </div>
+                </label>
+              </li>
+            </ul>
+
+            <div class="ia-actions">
+              <button type="button" class="btn-emerald" id="btn-aceptar-ruta">✓ Aceptar</button>
+              <button type="button" class="btn-outline-navy" id="btn-modificar-ruta">✎ Modificar</button>
+            </div>
+            <p class="ia-feedback" id="ruta-feedback"></p>
+          </article>
+
+          <!-- Ofertas de Empleo Compatible conectadas desde el Análisis IA -->
+          <div class="compatible-jobs-section">
+            <div class="section-title-row">
+              <h3>Ofertas de Empleo Compatible</h3>
+              <span class="ia-flow-indicator">➔ Vinculado a tu perfil IA</span>
+            </div>
+            <div id="ofertas-compatibles-list" class="compatible-cards">
+              <!-- Se actualiza dinámicamente según el sector elegido -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Notificación flotante -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
